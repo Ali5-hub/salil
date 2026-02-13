@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى سليل قلب علي 💖</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+        body { 
+            background-color: var(--bg); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 20px; 
+            text-align: center; 
+            color: var(--text); 
+            line-height: 1.6;
+        }
+        .counter-container { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2); 
+            margin-bottom: 30px; 
+            width: 300px; 
+        }
+        .timer { display: flex; justify-content: space-around; font-weight: bold; color: var(--primary); font-size: 1.2rem; }
+        
+        .jar { 
+            width: 130px; height: 170px; 
+            border: 5px solid var(--primary); 
+            border-radius: 20px 20px 50px 50px; 
+            position: relative; 
+            margin: 20px auto; 
+            cursor: pointer; 
+            background: white; 
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .jar:hover { transform: scale(1.1); }
+        .jar:active { transform: scale(0.9); }
+        .heart { font-size: 45px; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: pulse 1.5s infinite; }
+        
+        #message-box { 
+            display: none; 
+            background: white; 
+            padding: 25px; 
+            border-radius: 20px; 
+            margin-top: 20px; 
+            width: 320px; 
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1); 
+            border: 2px solid var(--primary);
+            animation: fadeIn 0.5s ease-in;
+        }
+        .poem-text { 
+            white-space: pre-line; 
+            font-size: 1.1rem; 
+            color: #333; 
+            font-style: italic;
+            text-shadow: 1px 1px 1px rgba(0,0,0,0.05);
+        }
+        img { width: 100%; border-radius: 15px; margin-top: 15px; display: block; }
+        
+        @keyframes pulse { 0% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } 100% { transform: translate(-50%, -50%) scale(1); } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <h2>إلى سليلتي ❤️</h2>
+    
+    <div class="counter-container">
+        <p>كل ثانية وأنتِ معي:</p>
+        <div class="timer" id="timer">
+            <div><span id="d">0</span><br><small>يوم</small></div>
+            <div><span id="h">0</span><br><small>ساعة</small></div>
+            <div><span id="m">0</span><br><small>دقيقة</small></div>
+        </div>
+    </div>
+
+    <div class="jar" onclick="showSecret()">
+        <div class="heart">❤️</div>
+    </div>
+    <p>اضغطي على قلبي لتقرئي نبضي..</p>
+
+    <div id="message-box">
+        <div id="text" class="poem-text"></div>
+        <div id="img-area"></div>
+    </div>
+
+    <audio id="music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        // العداد - تاريخ البداية
+        const start = new Date("October 21, 2025 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const diff = now - start;
+            if (diff > 0) {
+                document.getElementById("d").innerText = Math.floor(diff / (1000*60*60*24));
+                document.getElementById("h").innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+                document.getElementById("m").innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+            }
+        }, 1000);
+
+        // الرسائل - الشعر هو الرسالة الأولى
+        const items = [
+            { 
+                t: `وقـفَ الجمالُ أمامَ حُسْنِكِ وابتسمْ
+ونـادى في البرايا.. بحُسْنِكِ قد جَـزمْ
+أنَّ التي قد أشرقتْ في ناظري
+ليست كباقي الخلقِ.. بل لَحْنٌ نغمْ
+تَمَاهَلَ الباري بـبديعِ صُنْعِكِ
+فغدتْ ملامحُكِ السموَّ.. وأصلَ النِّعمْ
+سبحانَ من أعطى عيونكِ سِـحرها
+تأوي إليها الروحُ.. كأنّـها الحَرَمْ
+والكونُ يـصمتُ حين تهمسُ رِقّـةً
+فكأنما الدنيـا.. لِـحُسنكِ قد خدَمْ
+يا مـنْ ملأتِ الروحَ حُبّاً غـامراً
+لكِ في الحنايا.. منزلٌ عـالٍ أشـمّ
+استسلمَ الزّهوُ.. أمامَ وقارِكِ الأكرمْ
+والبدرُ مِنْ فَرْطِ الحياءِ.. قد انعدمْ
+حتى الجمالُ يقولُ حين يراكِ:
+"أنا الجمالُ.. وصارت هيَ (الحَكَمْ)"
+فيا "سليلَ" الروحِ يا نُوراً بمهجتي
+بكِ اكتملتْ رُوحُ "عَـليٍّ".. ونالَ القِمَمْ`, 
+                i: "1.jpg" 
+            },
+            { t: "أنتِ يا سليلتي أجمل ما أملك ❤️", i: "2.jpg" },
+            { t: "وعدي الج، راح أبقى السند والظهر طول العمر ✨", i: "3.jpg" }
+        ];
+
+        let clickCount = 0;
+
+        function showSecret() {
+            const box = document.getElementById("message-box");
+            box.style.display = "block";
+            
+            // المرة الأولى دائماً يظهر الشعر، المرات القادمة عشوائي
+            let random;
+            if (clickCount === 0) {
+                random = items[0];
+            } else {
+                random = items[Math.floor(Math.random() * items.length)];
+            }
+            
+            document.getElementById("text").innerText = random.t;
+            
+            const imgDiv = document.getElementById("img-area");
+            imgDiv.innerHTML = random.i ? `<img src="${random.i}" onerror="this.style.display='none'">` : "";
+
+            const m = document.getElementById("music");
+            m.play().catch(() => console.log("Music wait"));
+            
+            clickCount++;
+            // تمرير تلقائي للأسفل لرؤية الرسالة
+            box.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
